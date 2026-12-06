@@ -1,0 +1,38 @@
+{
+  "name": "staton-poe-trade",
+  "version": "3.30.137",
+  "statonOcrReportsDsn": "https://8d3e273ca6847d143bbf412996607879@o4512470021373952.ingest.de.sentry.io/4512470027796560",
+  "private": true,
+  "scripts": {
+    "dev": "node build/script.mjs",
+    "build": "tsc --noEmit && node build/script.mjs --prod",
+    "package": "electron-builder build",
+    "postinstall": "patch-package --patch-dir build"
+  },
+  "author": {
+    "name": "Alexander Drozdov"
+  },
+  "main": "dist/main.js",
+  "dependencies": {
+    "electron-overlay-window": "4.1.0",
+    "uiohook-napi": "1.5.5"
+  },
+  "devDependencies": {
+    "@types/ini": "^4.1.1",
+    "@types/node": "^24.12.2",
+    "@types/ws": "^8.18.1",
+    "@wokwi/bmp-ts": "^3.0.0",
+    "comlink": "^4.4.2",
+    "electron": "^40.10.6",
+    "electron-builder": "^26.9.0",
+    "electron-updater": "^6.8.3",
+    "esbuild": "^0.28.0",
+    "ini": "^6.0.0",
+    "patch-package": "^8.0.1",
+    "typescript": "^6.0.2",
+    "ws": "^8.20.0"
+  },
+  "allowScripts": {
+    "electron": true
+  }
+}

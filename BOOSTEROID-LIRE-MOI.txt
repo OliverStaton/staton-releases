@@ -1,0 +1,48 @@
+Staton poe trade
+Outil indépendant d'estimation pour Path of Exile 1 sur Boosteroid.
+Windows 10/11 64 bits.
+
+1. Extrais le ZIP, puis lance « Staton poe trade.exe ».
+2. Ouvre Path of Exile 1 en anglais dans Boosteroid.
+3. Survole un objet et appuie sur Ctrl+D. Ctrl+Alt+D laisse le panneau ouvert.
+   Maj+Espace affiche les widgets et l'engrenage des réglages de la ligue.
+   Échap ou Ctrl+W rend le focus au jeu lorsque l'overlay est ouvert.
+
+F5 lance /hideout et F9 lance /exit avec les réglages par défaut.
+Appuie depuis le jeu avec le chat fermé. Dans l'onglet Chat, désactive
+« Send » pour saisir la commande et la laisser dans le champ de chat.
+Dans Boosteroid, saisis le nom du joueur pour les commandes utilisant @last.
+Dans le navigateur, choisis la même disposition de clavier dans Boosteroid
+et dans Windows pour que les caractères soient transmis correctement.
+Les raccourcis de recherche de coffre copient le filtre à saisir dans le coffre.
+La molette avec Ctrl pour changer d'onglet concerne le jeu installé sur le PC.
+Les réglages des widgets permettent d'attribuer des touches aux inspections,
+aux liens, au chronomètre, à la grille et au scan des récompenses affichées.
+
+Si la fenêtre Boosteroid n'est pas détectée, laisse-la au premier plan et
+appuie une fois sur Ctrl+Alt+F8, puis réessaie Ctrl+D. Si un autre outil
+utilise déjà Ctrl+D, ferme-le ou change son raccourci.
+
+À chaque appui, Staton lit la fiche affichée en mémoire avec la
+reconnaissance de texte anglaise de Windows. Si cette langue manque,
+ajoute la reconnaissance de texte anglaise dans les paramètres Windows.
+La netteté du flux peut affecter les noms et les valeurs reconnus.
+Alt dans le jeu affiche davantage de détails sur la fiche.
+
+Dans les réglages Price Check, « Send OCR error reports automatically »
+active l'envoi des erreurs de lecture au tableau privé Staton. L'option est
+désactivée par défaut. Le rapport comprend la version, l'étape en échec,
+les résultats de détection et les lectures de la fiche. « Include a tooltip crop
+in automatic reports » ajoute un JPEG de la zone d'infobulle probable ou d'une
+petite zone autour du curseur. Le recadrage peut montrer du contenu du jeu.
+Tu peux aussi joindre un recadrage choisi avec « Send to Sentry » ou enregistrer
+un fichier JSON avec « Save error report ».
+
+Staton utilise son propre profil dans %APPDATA%\Staton poe trade.
+Le ZIP portable est non signé. Pour le jeu installé sur le PC, le
+paramètre --local-game permet d'utiliser le mode local.
+
+LICENSE-CODE.txt contient la notice MIT applicable au code repris.
+LICENSE, LICENSES.chromium.html et THIRD-PARTY-LICENSES contiennent
+les notices du moteur Electron, de Chromium et des bibliothèques.
+Path of Exile et les visuels du jeu relèvent de Grinding Gear Games.
