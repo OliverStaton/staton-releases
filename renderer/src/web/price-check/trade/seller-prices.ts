@@ -31,7 +31,9 @@ export function sellerPriceRange (
   if (!prices.length) return []
   const last = prices.length - 1
   return [{
-    currency, approximate, sellers: prices.length,
+    currency,
+    approximate,
+    sellers: prices.length,
     low: prices[prices.length >= 5 ? Math.floor(last / 4) : 0],
     high: prices[prices.length >= 5 ? Math.ceil(3 * last / 4) : last]
   }]

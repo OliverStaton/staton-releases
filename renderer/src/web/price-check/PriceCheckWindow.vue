@@ -232,8 +232,10 @@ export default defineComponent({
 
     const preferredWidth = computed(() => 28.75 * AppConfig().fontSize)
     const viewport = computed(() => ({
-      x: window.screenX, y: window.screenY,
-      width: wm.size.value.width, height: wm.size.value.height
+      x: window.screenX,
+      y: window.screenY,
+      width: wm.size.value.width,
+      height: wm.size.value.height
     }))
     const placement = computed(() => pricePanelPlacement(viewport.value, checkPosition.value.x,
       preferredWidth.value, wm.poePanelWidth.value, screenReading.value?.tooltipBounds))
@@ -266,7 +268,9 @@ export default defineComponent({
       reportModifierName.value = ''
       captureFailure.value = e.captureFailure
       scanDiagnostics.value = {
-        scan: e.scan, retryScan: e.retryScan, captureId: e.captureId,
+        scan: e.scan,
+        retryScan: e.retryScan,
+        captureId: e.captureId,
         selectedRetry: screen?.selected === null
           ? Boolean(e.retryScan && (!e.scan || (!e.scan.candidate && e.retryScan.candidate)))
           : Boolean(e.retryScreenItem && screen?.selected === e.retryScreenItem)
@@ -343,9 +347,16 @@ export default defineComponent({
         : unknown.length ? 'unrecognized-modifiers' : uncertain.length ? 'uncertain-values'
           : missingOcrModifier.value ? 'suspected-missing-modifier' : undefined
       const missing = missingOcrModifier.value ? [missingOcrModifier.value] : []
-      return { error, screen: frame, otherFrame: retryReading.value, captureFailure: captureFailure.value,
-        stage, modifierFailure, unreadableModifiers: modifierFailure ? [...new Set([...unknown, ...uncertain, ...missing])] : undefined,
-        ...scanDiagnostics.value }
+      return {
+        error,
+        screen: frame,
+        otherFrame: retryReading.value,
+        captureFailure: captureFailure.value,
+        stage,
+        modifierFailure,
+        unreadableModifiers: modifierFailure ? [...new Set([...unknown, ...uncertain, ...missing])] : undefined,
+        ...scanDiagnostics.value
+      }
     }
 
     function updateReportImage (image?: OcrReportImage) {
@@ -390,8 +401,14 @@ export default defineComponent({
       try {
         Host.sendEvent({
           name: 'OVERLAY->MAIN::submit-ocr-report',
-          payload: { requestId, report: { ...report, reportedItem: reportItemName.value.trim() || undefined,
-            attachment: reportImage.value } }
+          payload: {
+            requestId,
+            report: {
+              ...report,
+              reportedItem: reportItemName.value.trim() || undefined,
+              attachment: reportImage.value
+            }
+          }
         })
       } catch {
         resetReportDelivery()

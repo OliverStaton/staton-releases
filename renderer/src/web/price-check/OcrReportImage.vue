@@ -43,8 +43,12 @@ const selection = ref<{ x: number; y: number; width: number; height: number }>()
 const selectionStyle = computed(() => {
   const region = selection.value
   if (!region) return {}
-  return { left: region.x * 100 + '%', top: region.y * 100 + '%',
-    width: region.width * 100 + '%', height: region.height * 100 + '%' }
+  return {
+    left: region.x * 100 + '%',
+    top: region.y * 100 + '%',
+    width: region.width * 100 + '%',
+    height: region.height * 100 + '%'
+  }
 })
 
 function clear () {
@@ -80,8 +84,10 @@ function point (event: PointerEvent) {
   const bounds = image.value?.getBoundingClientRect()
   if (!bounds?.width || !bounds.height) return
   const clamp = (value: number) => Math.min(1, Math.max(0, value))
-  return { x: clamp((event.clientX - bounds.left) / bounds.width),
-    y: clamp((event.clientY - bounds.top) / bounds.height) }
+  return {
+    x: clamp((event.clientX - bounds.left) / bounds.width),
+    y: clamp((event.clientY - bounds.top) / bounds.height)
+  }
 }
 
 function start (event: PointerEvent) {
@@ -99,8 +105,12 @@ function move (event: PointerEvent) {
   const origin = startPoint.value
   const end = point(event)
   if (!origin || origin.pointer !== event.pointerId || !end) return
-  selection.value = { x: Math.min(origin.x, end.x), y: Math.min(origin.y, end.y),
-    width: Math.abs(end.x - origin.x), height: Math.abs(end.y - origin.y) }
+  selection.value = {
+    x: Math.min(origin.x, end.x),
+    y: Math.min(origin.y, end.y),
+    width: Math.abs(end.x - origin.x),
+    height: Math.abs(end.y - origin.y)
+  }
 }
 
 function finish (event: PointerEvent) {

@@ -12,7 +12,8 @@
       <dl class="mt-1 grid grid-cols-2 gap-x-3">
         <template v-for="[label, sample] in samples" :key="label">
           <dt>{{ t(label) }}</dt>
-          <dd>{{ sample.median == null ? t('filters.compare_no_prices')
+          <dd>{{ sample.median == null
+? t('filters.compare_no_prices')
             : t('filters.compare_sample_price', [number.format(sample.median), sample.count]) }}</dd>
         </template>
       </dl>

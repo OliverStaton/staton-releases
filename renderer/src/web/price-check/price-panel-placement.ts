@@ -12,7 +12,8 @@ export function pricePanelPlacement (
   const cursor = pointerX - viewport.x
   const preferredSide: Side = cursor > available / 2 ? 'inventory' : 'stash'
   const fallback = {
-    side: preferredSide, width: standard,
+    side: preferredSide,
+    width: standard,
     inset: Math.max(0, Math.min(panelInset, available - standard))
   }
   if (!tooltip || tooltip.width <= 0 || tooltip.height <= 0 ||

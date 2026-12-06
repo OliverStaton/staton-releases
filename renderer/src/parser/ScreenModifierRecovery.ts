@@ -238,8 +238,8 @@ export function recoverScreenMod (
     if (!resolved || !ids?.length || resolved.stat.ref !== entry.ref || (entry.rolled && !resolved.roll)) continue
     const mod = { ref: entry.ref, text, ids, missingRoll: false, needsConfirmation: !contextual }
     const ref = affixRefs.get(entry.ref)
-    const contextRank = contextual ? 3 : ref === undefined ? 0 :
-      baseAffixes && baseAffixes.includes(ref) ? 2 : classAffixes?.includes(ref) ? 1 : 0
+    const contextRank = contextual ? 3 : ref === undefined ? 0
+      : baseAffixes && baseAffixes.includes(ref) ? 2 : classAffixes?.includes(ref) ? 1 : 0
     if (!best || edits < best.edits || (edits === best.edits && contextRank > best.contextRank)) {
       best = { edits, contextRank, mod }
       tied = false

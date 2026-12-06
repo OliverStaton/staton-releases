@@ -236,7 +236,7 @@ function cleanLine (raw: string): string {
     .replace(/^(?:6|six)[ -]linked sockets$/i, 'Sockets: 6 Linked')
     .replace(/^,\s*(?=(?:adds|grants|gains?|recovers?|deals?)\b)/i, '')
     .replace(/^[A-Z]\s+(?=(?:(?:increases|adds|grants|deals?|gain)\b|[+-]\s*\d))/i, '')
-    .replace(/^[\/\\|]\s*(?=[+-]\s*\d)/, '')
+    .replace(/^[/\\|]\s*(?=[+-]\s*\d)/, '')
     .replace(/(?<![\p{L}\d])([+-]?\s*\d+(?:\.\d+)?)\s*(?:\?6|%[06]|°?\/[o0])(?=\s*\p{L})/giu, '$1%')
     .replace(/(?<![\p{L}\d])([+-]?\s*[Il|Oo\d]+(?:[.,][Il|Oo\d]{1,2})?)(?=\s*%)/gu, (value) =>
       /\d/.test(value) ? value.trim().replace(/[Il|]/g, '1').replace(/[Oo]/g, '0').replace(',', '.') : value)
@@ -512,9 +512,12 @@ function recoverModifierReading (
     })
     const uncertain = chosen.missingRoll || possibleConflict ||
       (!confirmed && outsideScreenModRange(chosen, type, category, expectedMods))
-    result = { type, text: uncertain
-      ? chosen.text + SCREEN_UNCERTAIN_ROLL
-      : compareStatRoll(chosen.text, rewritten, category, type, false) }
+    result = {
+      type,
+      text: uncertain
+        ? chosen.text + SCREEN_UNCERTAIN_ROLL
+        : compareStatRoll(chosen.text, rewritten, category, type, false)
+    }
   }
   return result
 }
@@ -557,9 +560,11 @@ function recoverWrappedModifier (
       if (recovered && numericReading(recovered.lines.join('\n')) !== numericReading(lines.join('\n'))) uncertain = true
       recovered ??= { key, lines }
     }
-    if (recovered) return uncertain
-      ? [...recovered.lines.slice(0, -1), recovered.lines.at(-1)! + SCREEN_UNCERTAIN_ROLL]
-      : recovered.lines
+    if (recovered) {
+      return uncertain
+        ? [...recovered.lines.slice(0, -1), recovered.lines.at(-1)! + SCREEN_UNCERTAIN_ROLL]
+        : recovered.lines
+    }
   }
 }
 
@@ -604,7 +609,7 @@ function separatedImplicit (
 function eldritchHeading (heading: string) {
   const match = /^(eater of worlds|searing exarch) (.+) \((lesser|greater|grand|exceptional|exquisite|perfect)\)$/.exec(heading)
   if (!match) return
-  const modifierLabel = match[2].replace(/[\/|]/g, 'i').replace(/[^a-z]/g, '')
+  const modifierLabel = match[2].replace(/[/|]/g, 'i').replace(/[^a-z]/g, '')
   if (distance(modifierLabel, 'implicitmodifier') > 4) return
   const influence = match[1] === 'eater of worlds' ? 'Eater of Worlds' : 'Searing Exarch'
   const rank = match[3][0].toUpperCase() + match[3].slice(1)
@@ -639,7 +644,7 @@ function repairedHeading (heading: string) {
   const label = (quote < 0
     ? heading.split(/\s+(?=(?:elemental|defences|physical|attack|fire|cold|gem|damage|ailment|resistance)\s*(?:,|$))/, 1)[0]
     : heading.slice(0, quote)).normalize('NFKD')
-    .replace(/[\/|]/g, 'i').replace(/€/g, 'e').replace(/[^a-z0-9]/g, '')
+    .replace(/[/|]/g, 'i').replace(/€/g, 'e').replace(/[^a-z0-9]/g, '')
   let hasModifierLabel = false
   for (let offset = Math.max(0, label.length - 10); offset <= label.length - 5; offset++) {
     const prefix = label.slice(0, offset)
@@ -665,7 +670,7 @@ function repairedHeading (heading: string) {
 }
 
 function screenModHeading (line: string): string | undefined {
-  const heading = normalize(line.replace(/^[^\p{L}\d\/]+/u, '')
+  const heading = normalize(line.replace(/^[^\p{L}\d/]+/u, '')
     .replace(/^[a-z\d]{1,2}[,;:'")\]]\s+(?=unique\b)/i, '')
     .replace(/\s*\}$/, '').split(/—|--|\s+-\s+/, 1)[0])
   const eldritch = eldritchHeading(heading)
@@ -688,7 +693,7 @@ function taggedModHeading (line: string, heading: string): string | undefined {
   // The surviving type or label distinguishes them from modifier text.
   const tags = /\b(?:elemental|damage|defences|attribute|mana|caster|attack|ailment)\s*,\s*[\p{L}]/iu.exec(line)
   const label = (tags ? normalize(line.slice(0, tags.index)) : heading).normalize('NFKD')
-    .replace(/[\/|]/g, 'i').replace(/[^a-z0-9]/g, '').replaceAll('0', 'o')
+    .replace(/[/|]/g, 'i').replace(/[^a-z0-9]/g, '').replaceAll('0', 'o')
   if (tags && /^corruption.{4,24}mod[i\w]{3,7}$/.test(label)) return 'Corruption Implicit Modifier'
   if (tags && /^unique[a-z]{5,10}$/.test(label)) return 'Unique Modifier'
   if (!tags && !/modifier$/i.test(heading)) return
@@ -1017,8 +1022,10 @@ export function screenItemText (screen: ScreenItem): string {
       (screen.kind === 'currency' ? knownItem('ITEM', screen.targetedTitle ?? '').find(item => item.exchangeable) : undefined)
     if (exact) {
       if (screen.kind === 'currency' || exact.exchangeable) rarity = 'Currency'
-      else rarity = (magicFlaskAffix && exact.craftable?.category === ItemCategory.Flask) ||
+      else {
+        rarity = (magicFlaskAffix && exact.craftable?.category === ItemCategory.Flask) ||
         (screen.kind === 'magic' && hasFracturedReading) ? 'Magic' : 'Normal'
+      }
       name = exact.name
     } else if (screen.kind === 'magic' || flaskBody) {
       // Colour alone cannot reliably distinguish a magic flask on a compressed stream.
@@ -1259,8 +1266,8 @@ export function screenItemText (screen: ScreenItem): string {
       if (!wrapped && !recognized && visible && category) {
         const types = headingNeedsStat ? [modType]
           : screen.fracturedLines?.[index] ? [ModifierType.Fractured]
-          : screen.paleBlueLines?.[index] ? [ModifierType.Enchant, ModifierType.Crafted]
-          : [modType]
+            : screen.paleBlueLines?.[index] ? [ModifierType.Enchant, ModifierType.Crafted]
+              : [modType]
         const expected = types[0] === ModifierType.Implicit ? context.implicit
           : types[0] === ModifierType.Explicit ? explicitMods : undefined
         repaired = recoverModifierReading(row, foreground, types, category, expected, headingNeedsStat, context.affixProfile)

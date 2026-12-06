@@ -18,7 +18,7 @@ function key (text: string | null | undefined) {
 function overlappingTooltips (first: NonNullable<ScreenItem['tooltipBounds']>, retry: NonNullable<ScreenItem['tooltipBounds']>) {
   const width = Math.min(first.x + first.width, retry.x + retry.width) - Math.max(first.x, retry.x)
   const height = Math.min(first.y + first.height, retry.y + retry.height) - Math.max(first.y, retry.y)
-  return width >= .7 * Math.min(first.width, retry.width) && height >= .7 * Math.min(first.height, retry.height)
+  return width >= 0.7 * Math.min(first.width, retry.width) && height >= 0.7 * Math.min(first.height, retry.height)
 }
 
 function sameTooltip (first: ScreenItem, retry: ScreenItem) {
@@ -161,4 +161,3 @@ export function supplementScreenRead (
   }
   return { raw: retryText, parsed, selected: retry }
 }
-
